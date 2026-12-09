@@ -1,6 +1,6 @@
 ---
 name: padda-golden-path
-description: Padda golden-path assistant for Databricks data engineering in Oslo kommune. Use whenever the user wants to create a Databricks Asset Bundle, pipeline, job, ingestion (Auto Loader, landing zone, API source) or data product on the Padda platform, or asks how to structure bronze/silver/gold tables, data quality checks (expectations/DQX), naming, cost tags, secrets, deploy targets, GitHub Actions deploys, Slack or freshness alerts, or dataproduct.yaml metadata — even if they never mention "golden path" or this skill by name. Scaffolds new bundles from the official template and applies platform conventions when reviewing or writing pipeline code.
+description: Padda golden-path assistant for Databricks data engineering in Oslo kommune. Use whenever the user wants to create a Databricks Asset Bundle, pipeline, job, ingestion (Auto Loader, landing zone, API source) or data product on the Padda platform, or asks how to structure bronze/silver/gold tables, data quality checks (expectations/DQX), naming, cost tags, secrets, deploy targets, GitHub Actions deploys, Slack or freshness alerts, dataproduct.yaml metadata, or the team's config repo (schemas, volumes, access, group members and landing zone data sources in YAML) — even if they never mention "golden path" or this skill by name. Scaffolds new bundles from the official template and applies platform conventions when reviewing or writing pipeline code.
 compatibility: Requires curl and network access to raw.githubusercontent.com; scaffolding also needs the Databricks CLI.
 allowed-tools: Bash(curl -sL https://raw.githubusercontent.com/oslokommune/padda-golden-path/*)
 ---
@@ -57,6 +57,7 @@ Dele og hente ut data (gold), Overvåke og drifte (monitor).
 | Deploy | `guider/utvikle-og-deploye/deploye-til-produksjon` | `guider/utvikle-og-deploye/haandtere-secrets` (secrets), `referanse/databricks-bundles` |
 | Monitor | | `guider/overvaake-og-drifte/slack-varsler`, `guider/overvaake-og-drifte/ferskhetsvarsel`, `guider/overvaake-og-drifte/bruke-dqx` (each when asked), `referanse/varsling-og-alarmer` |
 | Any new job or pipeline | | `guider/overvaake-og-drifte/kostnadstagging` |
+| Config repo (schemas, volumes, access, group members, data sources) | `om-plattformen/konsepter/config-repo` | |
 | Concept questions | | the `om-plattformen/konsepter/` page the `nav` names for the topic |
 
 A `nav` section with no phase here, or a page the map does not name, is newer than this

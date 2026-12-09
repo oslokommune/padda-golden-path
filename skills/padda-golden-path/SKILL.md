@@ -57,7 +57,7 @@ Dele og hente ut data (gold), Overvåke og drifte (monitor).
 | Deploy | `guider/utvikle-og-deploye/deploye-til-produksjon` | `guider/utvikle-og-deploye/haandtere-secrets` (secrets), `referanse/databricks-bundles` |
 | Monitor | | `guider/overvaake-og-drifte/slack-varsler`, `guider/overvaake-og-drifte/ferskhetsvarsel`, `guider/overvaake-og-drifte/bruke-dqx` (each when asked), `referanse/varsling-og-alarmer` |
 | Any new job or pipeline | | `guider/overvaake-og-drifte/kostnadstagging` |
-| Config repo (schemas, volumes, access, group members, data sources) | `om-plattformen/konsepter/config-repo` | |
+| Config repo (schemas, volumes, access, group members, data sources) | `om-plattformen/konsepter/config-repo`, `referanse/config-repo` | the matching guide in `guider/selvbetjening/`: `opprette-skjema-og-gi-tilgang`, `opprette-volum`, `administrere-gruppemedlemmer`, `legge-til-datakilde`, `ta-i-bruk-stage-og-prod`, `lese-pull-request-planen` |
 | Concept questions | | the `om-plattformen/konsepter/` page the `nav` names for the topic |
 
 A `nav` section with no phase here, or a page the map does not name, is newer than this

@@ -13,6 +13,10 @@ which outside systems may send files to the landing zone. A change is made with 
 request, and it is set up automatically after the merge. This page explains why it works
 this way, who owns what, and which limits are there on purpose.
 
+For the steps of each task, see the guides under
+[Selvbetjening](../../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md). For the files
+and their fields, see the [reference](../../referanse/config-repo.md).
+
 ## The big picture
 
 ```mermaid
@@ -162,6 +166,14 @@ what makes it safe to let a team approve its own changes.
 
 ## Related content
 
+- [Create a schema and give access](../../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md)
+- [Create a volume](../../guider/selvbetjening/opprette-volum.md)
+- [Manage group members](../../guider/selvbetjening/administrere-gruppemedlemmer.md)
+- [Add a data source](../../guider/selvbetjening/legge-til-datakilde.md)
+- [Take stage and prod into use](../../guider/selvbetjening/ta-i-bruk-stage-og-prod.md)
+- [Read the plan on a pull request](../../guider/selvbetjening/lese-pull-request-planen.md)
+- [Config repo reference](../../referanse/config-repo.md): the files, fields, privileges and
+  checks
 - [Roles and access control](roller-og-tilgangsstyring.md): why access follows roles and
   groups
 - [Classification of sensitivity](klassifisering-sensitivitet.md): what green, yellow and

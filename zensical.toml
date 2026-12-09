@@ -91,6 +91,14 @@ nav = [
       { "Installere og bruke DQX" = "guider/overvaake-og-drifte/bruke-dqx.md" },
       { "Tagging av kostnader" = "guider/overvaake-og-drifte/kostnadstagging.md" },
     ]},
+    { "Selvbetjening" = [
+      { "Read the plan on a pull request" = "guider/selvbetjening/lese-pull-request-planen.md" },
+      { "Create a schema and give access" = "guider/selvbetjening/opprette-skjema-og-gi-tilgang.md" },
+      { "Create a volume" = "guider/selvbetjening/opprette-volum.md" },
+      { "Manage group members" = "guider/selvbetjening/administrere-gruppemedlemmer.md" },
+      { "Add a data source" = "guider/selvbetjening/legge-til-datakilde.md" },
+      { "Take stage and prod into use" = "guider/selvbetjening/ta-i-bruk-stage-og-prod.md" },
+    ]},
   ]},
   { "Referanse" = [
     { "index" = "referanse/index.md" },
@@ -109,6 +117,7 @@ nav = [
     ]},
     { "Teamets kode og konfigurasjon" = [
       { "Declarative Automation Bundles" = "referanse/databricks-bundles.md" },
+      { "Config repo" = "referanse/config-repo.md" },
       { "Varsling og alarmer" = "referanse/varsling-og-alarmer.md" },
       { "Datakvalitet" = "referanse/datakvalitet.md" },
       { "Lagring og ytelse" = "referanse/lagring-og-ytelse.md" },

@@ -1,21 +1,21 @@
 ---
-title: Config repo
+title: Selvbetjening config repo
 description: Why a team manages its schemas, access, group members and data sources in its own config repo, and how the work is split between the team and Dataspeilet.
 diataxis: explanation
 icon: lucide/construction
 ---
 
-# Config repo
+# Selvbetjening config repo
 
-A config repo is a GitHub repository where a team describes its own setup in Databricks in
-YAML files: schemas and volumes, who has access to them, who is in the team's groups, and
+A selvbetjening config repo, config repo for short, is a GitHub repository where a team
+describes its own setup in Databricks in YAML files: schemas and volumes, who has access to them, who is in the team's groups, and
 which outside systems may send files to the landing zone. A change is made with a pull
 request, and it is set up automatically after the merge. This page explains why it works
 this way, who owns what, and which limits are there on purpose.
 
 For the steps of each task, see the guides under
 [Selvbetjening](../../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md). For the files
-and their fields, see the [reference](../../referanse/config-repo.md).
+and their fields, see the [reference](../../referanse/selvbetjening-config-repo.md).
 
 ## The big picture
 
@@ -172,7 +172,7 @@ what makes it safe to let a team approve its own changes.
 - [Add a data source](../../guider/selvbetjening/legge-til-datakilde.md)
 - [Take stage and prod into use](../../guider/selvbetjening/ta-i-bruk-stage-og-prod.md)
 - [Read the plan on a pull request](../../guider/selvbetjening/lese-pull-request-planen.md)
-- [Config repo reference](../../referanse/config-repo.md): the files, fields, privileges and
+- [Selvbetjening config repo reference](../../referanse/selvbetjening-config-repo.md): the files, fields, privileges and
   checks
 - [Roles and access control](roller-og-tilgangsstyring.md): why access follows roles and
   groups

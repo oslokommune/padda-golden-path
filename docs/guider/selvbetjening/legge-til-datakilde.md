@@ -80,8 +80,8 @@ that delete old files per data source are planned for a later version of the con
 
 ## Related content
 
-- [Config repo](../../referanse/config-repo.md#data_sourcesyml): the fields of
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#data_sourcesyml): the fields of
   `data_sources.yml`
 - [Landing zone](../../referanse/landing-zone.md): the bucket, the folders and the roles
 - [Set up Auto Loader](../hente-inn-data/auto-loader.md): read the files into bronze
-- [Config repo](../../om-plattformen/konsepter/config-repo.md): who owns what
+- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md): who owns what

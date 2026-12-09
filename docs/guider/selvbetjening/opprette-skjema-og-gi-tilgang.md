@@ -102,7 +102,7 @@ you merge.
 | `Schema and volume names: lowercase letters, digits and "_", starting with a letter.` | rename the schema, for example `Sales-2026` to `sales_2026` |
 | `environments can only be dev, stage and prod ([] = off).` | use only `dev`, `stage` and `prod` in `environments` |
 | `A grant's principal must be an email, a service principal application ID or one of the team's groups` | check the spelling of the group name against `workspace/groups.yml` |
-| `Schema privileges can only be: ...` | use a privilege from the [list](../../referanse/config-repo.md#privileges-on-a-schema) |
+| `Schema privileges can only be: ...` | use a privilege from the [list](../../referanse/selvbetjening-config-repo.md#privileges-on-a-schema) |
 | The deploy fails with "Could not find principal" | the email does not exist in Databricks. Correct it in a new pull request |
 | The deploy with `allow_delete` fails | the schema still has tables or volumes. Drop them and run the deploy again |
 
@@ -110,6 +110,6 @@ you merge.
 
 - [Create a volume](opprette-volum.md)
 - [Manage group members](administrere-gruppemedlemmer.md)
-- [Config repo](../../referanse/config-repo.md#schemasyml): the fields of `schemas.yml` and
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#schemasyml): the fields of `schemas.yml` and
   all the privileges
-- [Config repo](../../om-plattformen/konsepter/config-repo.md): why it works this way
+- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md): why it works this way

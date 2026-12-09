@@ -94,9 +94,9 @@ deleted.
 
 ## Related content
 
-- [Config repo](../../referanse/config-repo.md#the-plan-comment): the plan comment in the
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#the-plan-comment): the plan comment in the
   reference
-- [Config repo](../../om-plattformen/konsepter/config-repo.md#trade-offs-and-limitations):
+- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md#trade-offs-and-limitations):
   what the plan cannot see
 - [Create a schema and give access](opprette-skjema-og-gi-tilgang.md)
 - [Manage group members](administrere-gruppemedlemmer.md)

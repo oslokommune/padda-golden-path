@@ -64,7 +64,7 @@ The person must exist as a user in Databricks. Users come from Entra ID, see
 
 - [Create a schema and give access](opprette-skjema-og-gi-tilgang.md): give a group access
   to data
-- [Config repo](../../om-plattformen/konsepter/config-repo.md#groups-today-and-where-they-are-going):
+- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md#groups-today-and-where-they-are-going):
   why the groups work this way
-- [Config repo](../../referanse/config-repo.md#groupsyml): the rules for `groups.yml`
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#groupsyml): the rules for `groups.yml`
 - [Roles and permissions](../../referanse/roller-og-rettigheter.md)

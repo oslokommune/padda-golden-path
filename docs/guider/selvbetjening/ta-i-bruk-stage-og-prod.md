@@ -67,6 +67,6 @@ Removing an environment from the list deletes the schema there. Follow
 ## Related content
 
 - [Read the plan on a pull request](lese-pull-request-planen.md)
-- [Config repo](../../referanse/config-repo.md): all files and fields
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md): all files and fields
 - [Deploy to production with GitHub Actions](../utvikle-og-deploye/deploye-til-produksjon.md):
   the team's code, not its config

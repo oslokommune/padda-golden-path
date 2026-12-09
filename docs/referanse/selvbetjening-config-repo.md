@@ -1,15 +1,15 @@
 ---
-title: Config repo
+title: Selvbetjening config repo
 description: The files in a team's config repo, their fields, the allowed privileges, the checks on a pull request and the signs in the plan comment.
 diataxis: reference
 icon: lucide/construction
 ---
 
-# Config repo
+# Selvbetjening config repo
 
 This page lists the files a team edits in its config repo, the fields in each file, and the
 checks that run on them. For why it works this way, see
-[Config repo](../om-plattformen/konsepter/config-repo.md). For the steps of each task, see
+[Selvbetjening config repo](../om-plattformen/konsepter/selvbetjening-config-repo.md). For the steps of each task, see
 the guides under [Selvbetjening](../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md).
 
 ## Files
@@ -265,7 +265,7 @@ For how to review with it, see
 
 ## Related content
 
-- [Config repo](../om-plattformen/konsepter/config-repo.md): why it works this way
+- [Selvbetjening config repo](../om-plattformen/konsepter/selvbetjening-config-repo.md): why it works this way
 - [Create a schema and give access](../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md)
 - [Roles and permissions](roller-og-rettigheter.md): what each role can do
 - [Landing zone](landing-zone.md): the bucket that data sources send to

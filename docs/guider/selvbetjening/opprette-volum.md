@@ -73,5 +73,5 @@ The files are then at `/Volumes/<catalog>/<schema>/<volume>/`, for example
 
 - [Create a schema and give access](opprette-skjema-og-gi-tilgang.md)
 - [Read the plan on a pull request](lese-pull-request-planen.md)
-- [Config repo](../../referanse/config-repo.md#volumesyml): the fields of `volumes.yml` and
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#volumesyml): the fields of `volumes.yml` and
   the privileges

@@ -9,8 +9,9 @@ icon: lucide/construction
 
 This page lists the files a team edits in its config repo, the fields in each file, and the
 checks that run on them. For why it works this way, see
-[Selvbetjening config repo](../om-plattformen/konsepter/selvbetjening-config-repo.md). For the steps of each task, see
-the guides under [Selvbetjening](../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md).
+[Selvbetjening config repo](../om-plattformen/konsepter/selvbetjening-config-repo.md).
+For the steps of each task, see the guides under "Selvbetjening", starting with
+[Read the plan on a pull request](../guider/selvbetjening/lese-pull-request-planen.md).
 
 ## Files
 

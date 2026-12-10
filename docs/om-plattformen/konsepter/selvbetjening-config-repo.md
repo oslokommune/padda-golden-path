@@ -13,9 +13,10 @@ which outside systems may send files to the landing zone. A change is made with 
 request, and it is set up automatically after the merge. This page explains why it works
 this way, who owns what, and which limits are there on purpose.
 
-For the steps of each task, see the guides under
-[Selvbetjening](../../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md). For the files
-and their fields, see the [reference](../../referanse/selvbetjening-config-repo.md).
+For the steps of each task, see the guides under "Selvbetjening", starting with
+[Read the plan on a pull request](../../guider/selvbetjening/lese-pull-request-planen.md).
+For the files and their fields, see the
+[reference](../../referanse/selvbetjening-config-repo.md).
 
 ## The big picture
 

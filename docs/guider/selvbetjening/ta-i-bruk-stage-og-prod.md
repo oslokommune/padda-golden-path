@@ -64,6 +64,15 @@ dev and prod.
 Removing an environment from the list deletes the schema there. Follow
 [Delete a schema](opprette-skjema-og-gi-tilgang.md#delete-a-schema).
 
+## Troubleshooting
+
+| What you see | Do this |
+|---|---|
+| No plan comment for the environment | Dataspeilet has not switched the environment on for your config repo. Ask in [#dig-dataspeilet-support](https://oslokommune.slack.com/archives/C01DE13PLDP) |
+| `environments can only be dev, stage and prod ([] = off).` | use only `dev`, `stage` and `prod` in the list |
+| `A volume's environments must also be in its schema's environments` | add the environment to the schema too, or remove it from the volume |
+| The plan for the new environment gives nobody access | the groups have no members in that environment. Fill in `workspace/groups.yml` |
+
 ## Related content
 
 - [Read the plan on a pull request](lese-pull-request-planen.md)

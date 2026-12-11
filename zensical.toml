@@ -39,6 +39,7 @@ nav = [
       { "Overvåking" = "om-plattformen/konsepter/overvaaking.md" },
       { "Serverless compute" = "om-plattformen/konsepter/serverless-compute.md" },
       { "Declarative Automation Bundles" = "om-plattformen/konsepter/databricks-bundles.md" },
+      { "Selvbetjening config repo" = "om-plattformen/konsepter/selvbetjening-config-repo.md" },
       { "Datakvalitet" = "om-plattformen/konsepter/datakvalitet.md" },
       { "Maskinlæring" = "om-plattformen/konsepter/maskinlaering.md" },
     ]},
@@ -90,6 +91,14 @@ nav = [
       { "Installere og bruke DQX" = "guider/overvaake-og-drifte/bruke-dqx.md" },
       { "Tagging av kostnader" = "guider/overvaake-og-drifte/kostnadstagging.md" },
     ]},
+    { "Selvbetjening" = [
+      { "Lese planen på en pull request" = "guider/selvbetjening/lese-pull-request-planen.md" },
+      { "Legge til en datakilde" = "guider/selvbetjening/legge-til-datakilde.md" },
+      { "Administrere gruppemedlemmer" = "guider/selvbetjening/administrere-gruppemedlemmer.md" },
+      { "Opprette et skjema og gi tilgang" = "guider/selvbetjening/opprette-skjema-og-gi-tilgang.md" },
+      { "Opprette et volum" = "guider/selvbetjening/opprette-volum.md" },
+      { "Ta i bruk stage og prod" = "guider/selvbetjening/ta-i-bruk-stage-og-prod.md" },
+    ]},
   ]},
   { "Referanse" = [
     { "index" = "referanse/index.md" },
@@ -108,6 +117,7 @@ nav = [
     ]},
     { "Teamets kode og konfigurasjon" = [
       { "Declarative Automation Bundles" = "referanse/databricks-bundles.md" },
+      { "Selvbetjening config repo" = "referanse/selvbetjening-config-repo.md" },
       { "Varsling og alarmer" = "referanse/varsling-og-alarmer.md" },
       { "Datakvalitet" = "referanse/datakvalitet.md" },
       { "Lagring og ytelse" = "referanse/lagring-og-ytelse.md" },

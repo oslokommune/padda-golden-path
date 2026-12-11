@@ -1,183 +1,186 @@
 ---
 title: Selvbetjening config repo
-description: Why a team manages its schemas, access, group members and data sources in its own config repo, and how the work is split between the team and Dataspeilet.
+description: Hvorfor et team styrer skjemaer, tilgang, gruppemedlemmer og datakilder i sitt eget config-repo, og hvordan arbeidet er delt mellom teamet og Dataspeilet.
 diataxis: explanation
 icon: lucide/construction
 ---
 
 # Selvbetjening config repo
 
-A selvbetjening config repo, config repo for short, is a GitHub repository where a team
-describes its own setup in Databricks in YAML files: schemas and volumes, who has access to them, who is in the team's groups, and
-which outside systems may send files to the landing zone. A change is made with a pull
-request, and it is set up automatically after the merge. This page explains why it works
-this way, who owns what, and which limits are there on purpose.
+Et selvbetjening config repo, eller bare config-repo, er et GitHub-repo der et team
+beskriver sitt eget oppsett i Databricks i YAML-filer: skjemaer og volumer, hvem som har
+tilgang til dem, hvem som er med i teamets grupper, og hvilke eksterne systemer som kan
+sende filer til landing zonen. En endring gjøres med en pull request, og den settes opp
+automatisk etter merge. Denne siden forklarer hvorfor det fungerer slik, hvem som eier hva,
+og hvilke begrensninger som er der med vilje.
 
-For the steps of each task, see the guides under "Selvbetjening", starting with
-[Read the plan on a pull request](../../guider/selvbetjening/lese-pull-request-planen.md).
-For the files and their fields, see the
-[reference](../../referanse/selvbetjening-config-repo.md).
+Stegene for hver oppgave finner du i veiledningene under «Selvbetjening». Start med
+[Lese planen på en pull request](../../guider/selvbetjening/lese-pull-request-planen.md).
+Filene og feltene er beskrevet i
+[referansen](../../referanse/selvbetjening-config-repo.md).
 
-## The big picture
+## Det store bildet
 
 ```mermaid
 flowchart LR
-    A["Edit YAML<br>on a branch"] --> B["Pull request"]
-    B --> C["Checks and a plan<br>as a comment"]
-    C --> D["Review<br>by your team"]
+    A["Rediger YAML<br>på en branch"] --> B["Pull request"]
+    B --> C["Sjekker og en plan<br>som kommentar"]
+    C --> D["Gjennomgang<br>i teamet"]
     D --> E["Merge"]
-    E --> F["Deploy to<br>Databricks and AWS"]
+    E --> F["Deploy til<br>Databricks og AWS"]
 ```
 
-Each team has one config repo, created from a template that Dataspeilet maintains.
+Hvert team har ett config-repo. Det er laget fra en mal som Dataspeilet vedlikeholder.
 
-!!! warning "Edit only the files in `workspace/`"
-    The team edits only the files in the `workspace/` folder. Everything else in the
-    repository, the Terraform code and the GitHub Actions workflows, comes from the
-    template and reads those files. A change outside `workspace/` needs a review from
-    Dataspeilet, and it is overwritten at the next update of the template.
+!!! warning "Rediger bare filene i `workspace/`"
+    Teamet redigerer bare filene i mappen `workspace/`. Alt annet i repoet,
+    Terraform-koden og GitHub Actions-arbeidsflytene, kommer fra malen og leser disse
+    filene. En endring utenfor `workspace/` må godkjennes av Dataspeilet, og den blir
+    overskrevet ved neste oppdatering av malen.
 
-The pull request is the centre of it. When one is opened, the files are checked and a plan
-is posted as a comment. The plan says in plain words what would change, for example that a
-person gets read access to a schema. Nothing has changed at that point. The change happens
-after the merge.
+Pull requesten er midtpunktet. Når den åpnes, blir filene sjekket, og en plan blir lagt inn
+som en kommentar. Planen sier med vanlige ord hva som vil endre seg, for eksempel at en
+person får lesetilgang til et skjema. Ingenting er endret på det tidspunktet. Endringen
+skjer etter merge.
 
-## Why a repository and not a request
+## Hvorfor et repo og ikke en bestilling
 
-Before the config repo, a team asked Dataspeilet for a new schema, a new sender for the
-landing zone, or a new member in a group. That works, but it has a cost on both sides: the
-team waits, and Dataspeilet spends its time on changes that the team understands better
-than Dataspeilet does. The team knows which schemas it needs and who should read them.
+Før config-repoet ba et team Dataspeilet om et nytt skjema, en ny avsender til landing
+zonen eller et nytt medlem i en gruppe. Det fungerer, men det koster på begge sider: teamet
+venter, og Dataspeilet bruker tid på endringer som teamet forstår bedre enn Dataspeilet.
+Teamet vet hvilke skjemaer det trenger, og hvem som skal lese dem.
 
-With the config repo, the decision is made where the knowledge is. The team writes the
-change, the team reviews it, and nobody waits for another team.
+Med config-repoet tas beslutningen der kunnskapen er. Teamet skriver endringen, teamet ser
+over den, og ingen venter på et annet team.
 
-Working through a repository has three more benefits:
+Å jobbe gjennom et repo har tre fordeler til:
 
-- **A history.** Every change has an author, a reviewer and a date. "Who gave this person
-  access, and when?" is answered by the Git log.
-- **A review before the change.** A second person in the team reads the plan before
-  anything happens. A wrong group name or a missing line shows up as an error in the pull
-  request, not as a surprise in Databricks.
-- **The same setup in every environment.** A schema is described once and switched on per
-  environment, so dev, stage and prod do not drift apart.
+- **En historikk.** Hver endring har en forfatter, en som har godkjent, og en dato. «Hvem
+  ga denne personen tilgang, og når?» får du svar på i Git-loggen.
+- **En gjennomgang før endringen.** En annen person i teamet leser planen før noe skjer. Et
+  feil gruppenavn eller en linje som mangler, vises som en feil i pull requesten, ikke som
+  en overraskelse i Databricks.
+- **Samme oppsett i alle miljøer.** Et skjema beskrives én gang og slås på per miljø, så
+  dev, stage og prod ikke sklir fra hverandre.
 
-## Who owns what
+## Hvem eier hva
 
-Dataspeilet builds the house and the rooms. The team decides what goes in each room and who
-gets a key.
+Dataspeilet bygger huset og rommene. Teamet bestemmer hva som skal stå i hvert rom, og hvem
+som får nøkkel.
 
-| | Dataspeilet | Your team, in the config repo |
+| | Dataspeilet | Teamet ditt, i config-repoet |
 |---|---|---|
-| Workspace | creates it: network, compute, budget | works in it |
-| Catalogs (green, yellow, red) | creates them | creates schemas and volumes inside them |
-| Access to data | lets everyone in the workspace use the catalogs | decides who gets access to each schema and volume |
-| Groups | creates the team's three groups | decides who is in them |
-| Landing zone | creates the bucket and limits what a sender may do | adds the data sources that may send files |
-| Environments | switches dev, stage and prod on for the team | chooses where each schema and volume is created |
-| The template | maintains the workflows and the Terraform code | reviews its own YAML |
+| Workspace | oppretter det: nettverk, compute, budsjett | jobber i det |
+| Kataloger (green, yellow, red) | oppretter dem | oppretter skjemaer og volumer i dem |
+| Tilgang til data | lar alle i workspacet bruke katalogene | bestemmer hvem som får tilgang til hvert skjema og volum |
+| Grupper | oppretter teamets tre grupper | bestemmer hvem som er med i dem |
+| Landing zone | oppretter bøtta og begrenser hva en avsender kan gjøre | legger til datakildene som kan sende filer |
+| Miljøer | slår på dev, stage og prod for teamet | velger hvor hvert skjema og volum opprettes |
+| Malen | vedlikeholder arbeidsflytene og Terraform-koden | ser over sin egen YAML |
 
-The split follows one rule: the team owns the things that need knowledge of the team's
-data, and Dataspeilet owns the things that have to be the same and safe for every team.
+Fordelingen følger én regel: teamet eier det som krever kunnskap om teamets data, og
+Dataspeilet eier det som må være likt og trygt for alle team.
 
-## The YAML is the source
+## YAML-filene er kilden
 
-For schemas and volumes, the files are the only source of access. What is in the files is
-what exists. Access that someone gives by hand in Databricks, and that is not in the files,
-is removed at the next deploy.
+For skjemaer og volumer er filene den eneste kilden til tilgang. Det som står i filene, er
+det som finnes. Tilgang som noen gir for hånd i Databricks, og som ikke står i filene, blir
+fjernet ved neste deploy.
 
-This can feel strict, but the alternative is two sources that slowly disagree. If access can
-come from both the files and from clicks in Databricks, then the files no longer answer the
-question "who can read this schema?". One source keeps the answer correct and consistent.
+Det kan virke strengt, men alternativet er to kilder som sakte blir uenige. Hvis tilgang
+kan komme både fra filene og fra klikk i Databricks, svarer ikke filene lenger på
+spørsmålet «hvem kan lese dette skjemaet?». Én kilde holder svaret riktig og konsekvent.
 
-Group members work a little differently. The config repo manages only the memberships that
-are written in its files. A person who was added to a group by hand is not removed.
+Gruppemedlemmer fungerer litt annerledes. Config-repoet styrer bare de medlemskapene som
+står i filene. En person som er lagt til i en gruppe for hånd, blir ikke fjernet.
 
-## Groups today, and where they are going
+## Grupper i dag, og veien videre
 
-Databricks has two kinds of groups. Account groups belong to the whole Databricks account
-and can be filled from Entra ID. Workspace-local groups exist in one workspace only.
+Databricks har to typer grupper. Kontogrupper tilhører hele Databricks-kontoen og kan
+fylles fra Entra ID. Workspace-lokale grupper finnes bare i ett workspace.
 
-The goal for the platform is that groups and their members come from Entra ID, as described
-in [Roles and permissions](../../referanse/roller-og-rettigheter.md). That is not in place
-for every workspace yet, because setting up a new group and its members in Entra ID takes
-time.
+Målet for plattformen er at grupper og medlemmer kommer fra Entra ID, slik det er beskrevet
+i [Roller og rettigheter](../../referanse/roller-og-rettigheter.md). Det er ikke på plass
+for alle workspaces ennå, fordi det tar tid å sette opp en ny gruppe og medlemmene i Entra
+ID.
 
-Until then, the team's three groups are workspace-local groups that Dataspeilet creates, and
-the team chooses the members in the config repo. This gives a team a working setup from the
-first day. When a workspace moves to groups from Entra ID, the members are managed there,
-and this part of the config repo is expected to go away.
+Inntil da er teamets tre grupper workspace-lokale grupper som Dataspeilet oppretter, og
+teamet velger medlemmene i config-repoet. Det gir teamet et oppsett som virker fra første
+dag. Når et workspace går over til grupper fra Entra ID, styres medlemmene der, og denne
+delen av config-repoet vil etter planen forsvinne.
 
-## Two identities, and no stored secrets
+## To identiteter, og ingen lagrede hemmeligheter
 
-GitHub Actions does the work, and it uses two service principals. A service principal is an
-identity for a program, not for a person.
+GitHub Actions gjør jobben, og bruker to service principals. En service principal er en
+identitet for et program, ikke for en person.
 
-- The **pull request service principal** makes the plan. A pull request contains changes
-  that nobody has reviewed yet, so this identity has no rights on the team's catalogs. It
-  cannot read or change the team's data.
-- The **deploy service principal** makes the changes, and it runs after a merge.
+- **Service principalen for pull requester** lager planen. En pull request inneholder
+  endringer som ingen har sett over ennå, så denne identiteten har ingen rettigheter på
+  teamets kataloger. Den kan ikke lese eller endre teamets data.
+- **Service principalen for deploy** gjør endringene, og den kjører etter merge.
 
-Two identities mean that unreviewed code never runs with the rights to change anything.
-That is the reason for the split.
+To identiteter betyr at kode som ingen har sett over, aldri kjører med rettigheter til å
+endre noe. Det er grunnen til delingen.
 
-Neither identity has a password or a key that is stored somewhere. For each run, GitHub
-Actions gets a token that is valid for a short time (GitHub OIDC). There is no secret in
-the repository that can leak or that has to be rotated.
+Ingen av identitetene har et passord eller en nøkkel som er lagret et sted. For hver
+kjøring får GitHub Actions et token som er gyldig en kort stund (GitHub OIDC). Det finnes
+ingen hemmelighet i repoet som kan lekke, eller som må byttes ut.
 
-## Deleting is a second, deliberate step
+## Sletting er et eget, bevisst steg
 
-Removing a schema or a volume from the files means deleting it. A deleted volume loses its
-files. Because one removed line can cost data, a delete is never part of a normal deploy:
+Å fjerne et skjema eller et volum fra filene betyr å slette det. Et slettet volum mister
+filene sine. Fordi én fjernet linje kan koste data, er en sletting aldri en del av en
+vanlig deploy:
 
-- If a merge would delete a schema or a volume, the deploy stops with an error.
-- Someone in the team then starts the deploy again by hand and ticks a box that allows the
-  delete.
-- A schema that still has tables or volumes is not deleted even then. The deploy fails
-  instead.
+- Hvis en merge ville slettet et skjema eller et volum, stopper deployen med en feil.
+- Noen i teamet starter da deployen på nytt for hånd og krysser av i en boks som tillater
+  slettingen.
+- Et skjema som fortsatt har tabeller eller volumer, blir ikke slettet da heller. Deployen
+  feiler i stedet.
 
-The extra step is there to make a delete a decision, not an accident.
+Det ekstra steget er der for at en sletting skal være en beslutning, ikke et uhell.
 
-## The limits are set outside the repository
+## Grensene settes utenfor repoet
 
-A config repo cannot give itself more rights. What its two service principals may do is
-decided by Dataspeilet, outside the repository:
+Et config-repo kan ikke gi seg selv flere rettigheter. Hva de to service principalene kan
+gjøre, bestemmer Dataspeilet utenfor repoet:
 
-- The deploy service principal can create schemas only in the team's own catalogs.
-- A data source gets a role that can only reach the team's landing zone. Dataspeilet sets
-  this limit outside the repository, so no change in the repository can widen it.
+- Service principalen for deploy kan bare opprette skjemaer i teamets egne kataloger.
+- En datakilde får en rolle som bare når teamets landing zone. Dataspeilet setter denne
+  grensen utenfor repoet, så ingen endring i repoet kan utvide den.
 
-So a mistake in the files, or a careless review, stays inside the team's own area. This is
-what makes it safe to let a team approve its own changes.
+En feil i filene, eller en slurvete gjennomgang, blir derfor værende inne i teamets eget
+område. Det er dette som gjør det trygt å la et team godkjenne sine egne endringer.
 
-## Trade-offs and limitations
+## Avveininger og begrensninger
 
-- **A pull request is slower than a click.** For one small change, a few clicks in
-  Databricks are faster. The pull request pays off when the question later is who changed
-  what, and why.
-- **The plan on a pull request is not the full truth.** It compares the files with the
-  result of the last deploy, and does not look at Databricks itself. A change that someone
-  made by hand in Databricks is not visible in the plan. The deploy after the merge checks
-  the real state before it changes anything.
-- **Only the team's three groups.** A team cannot create its own groups in the config repo
-  yet, and only people, by email, can be members. Creating your own groups is planned for a
-  later version.
-- **Structure and access only.** Tables, jobs and pipelines are not created here. They
-  belong to the team's code, see [Declarative Automation Bundles](databricks-bundles.md).
+- **En pull request er tregere enn et klikk.** For én liten endring er noen klikk i
+  Databricks raskere. Pull requesten lønner seg når spørsmålet senere er hvem som endret
+  hva, og hvorfor.
+- **Planen på en pull request er ikke hele sannheten.** Den sammenligner filene med
+  resultatet av forrige deploy, og ser ikke på Databricks selv. En endring som noen har
+  gjort for hånd i Databricks, vises ikke i planen. Deployen etter merge sjekker den
+  virkelige tilstanden før den endrer noe.
+- **Bare teamets tre grupper.** Et team kan ikke opprette egne grupper i config-repoet
+  ennå, og bare personer, med e-postadresse, kan være medlemmer. Å opprette egne grupper er
+  planlagt i en senere versjon.
+- **Bare struktur og tilgang.** Tabeller, jobber og pipelines opprettes ikke her. De hører
+  til teamets kode, se [Declarative Automation Bundles](databricks-bundles.md).
 
-## Related content
+## Relatert innhold
 
-- [Create a schema and give access](../../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md)
-- [Create a volume](../../guider/selvbetjening/opprette-volum.md)
-- [Manage group members](../../guider/selvbetjening/administrere-gruppemedlemmer.md)
-- [Add a data source](../../guider/selvbetjening/legge-til-datakilde.md)
-- [Take stage and prod into use](../../guider/selvbetjening/ta-i-bruk-stage-og-prod.md)
-- [Read the plan on a pull request](../../guider/selvbetjening/lese-pull-request-planen.md)
-- [Selvbetjening config repo reference](../../referanse/selvbetjening-config-repo.md): the files, fields, privileges and
-  checks
-- [Roles and access control](roller-og-tilgangsstyring.md): why access follows roles and
-  groups
-- [Classification of sensitivity](klassifisering-sensitivitet.md): what green, yellow and
-  red mean
-- [Roles and permissions](../../referanse/roller-og-rettigheter.md): what each role can do
-- [Landing zone](../../referanse/landing-zone.md): where data sources send their files
+- [Opprette et skjema og gi tilgang](../../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md)
+- [Opprette et volum](../../guider/selvbetjening/opprette-volum.md)
+- [Administrere gruppemedlemmer](../../guider/selvbetjening/administrere-gruppemedlemmer.md)
+- [Legge til en datakilde](../../guider/selvbetjening/legge-til-datakilde.md)
+- [Ta i bruk stage og prod](../../guider/selvbetjening/ta-i-bruk-stage-og-prod.md)
+- [Lese planen på en pull request](../../guider/selvbetjening/lese-pull-request-planen.md)
+- [Referanse for selvbetjening config repo](../../referanse/selvbetjening-config-repo.md):
+  filene, feltene, rettighetene og sjekkene
+- [Roller og tilgangsstyring](roller-og-tilgangsstyring.md): hvorfor tilgang følger roller
+  og grupper
+- [Klassifisering av sensitivitet](klassifisering-sensitivitet.md): hva green, yellow og
+  red betyr
+- [Roller og rettigheter](../../referanse/roller-og-rettigheter.md): hva hver rolle kan
+  gjøre
+- [Landing zone](../../referanse/landing-zone.md): hvor datakildene sender filene sine

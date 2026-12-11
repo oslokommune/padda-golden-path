@@ -1,49 +1,50 @@
 ---
-title: Create a schema and give access
-description: How to add a schema in the config repo, give a group or a person access to it, and delete it again.
+title: Opprette et skjema og gi tilgang
+description: Hvordan du legger til et skjema i config-repoet, gir en gruppe eller en person tilgang til det, og sletter det igjen.
 diataxis: how-to
 icon: lucide/construction
 ---
 
-# Create a schema and give access
+# Opprette et skjema og gi tilgang
 
-This guide shows how to add a schema in your team's config repo, give access to it, and
-delete it.
+Denne veiledningen viser hvordan du legger til et skjema i teamets config-repo, gir tilgang
+til det, og sletter det.
 
-## Create a schema
+## Opprette et skjema
 
-1. Pick the color that matches the data: `green`, `yellow` or `red`. See
-   [Classification of sensitivity](../../om-plattformen/konsepter/klassifisering-sensitivitet.md).
-2. On a new branch, open `workspace/<color>/schemas.yml` and add the schema under `schemas:`.
+1. Velg fargen som passer til dataene: `green`, `yellow` eller `red`. Se
+   [Klassifisering av sensitivitet](../../om-plattformen/konsepter/klassifisering-sensitivitet.md).
+2. Åpne `workspace/<farge>/schemas.yml` på en ny branch, og legg til skjemaet under
+   `schemas:`.
 
     ```yaml
     schemas:
       sales:
         environments: [dev]
-        comment: Sales data.
+        comment: Salgsdata.
     ```
 
-    - The name, here `sales`: lowercase letters, digits and `_`, starting with a letter.
-    - `environments` says where the schema is created: `dev`, `stage`, `prod`. It is
-      required. `[]` means it is not created anywhere.
-    - `comment` says what the schema is for. It is shown in Databricks.
+    - Navnet, her `sales`: små bokstaver, tall og `_`, og det må starte med en bokstav.
+    - `environments` sier hvor skjemaet opprettes: `dev`, `stage`, `prod`. Feltet er
+      påkrevd. `[]` betyr at skjemaet ikke opprettes noe sted.
+    - `comment` sier hva skjemaet er til. Teksten vises i Databricks.
 
-    To switch on one of the schemas that a new config repo comes with (`bronze`, `silver`,
-    `gold`), change its `environments: []` to `environments: [dev]`.
+    For å slå på et av skjemaene som et nytt config-repo kommer med (`bronze`, `silver`,
+    `gold`), endrer du `environments: []` til `environments: [dev]`.
 
-3. Open a pull request. The plan comment shows `➕ New schema`. See
-   [Read the plan on a pull request](lese-pull-request-planen.md).
-4. Get a review from your team, and merge. The schema exists when the Deploy run is green.
+3. Åpne en pull request. Plankommentaren viser `➕ New schema`. Se
+   [Lese planen på en pull request](lese-pull-request-planen.md).
+4. Få en i teamet til å se over, og merge. Skjemaet finnes når Deploy-kjøringen er grønn.
 
-## Give access
+## Gi tilgang
 
-1. Add a grant to the schema: who (`principal`) and what they may do (`privileges`).
+1. Legg til en tilgang på skjemaet: hvem (`principal`) og hva de kan gjøre (`privileges`).
 
     ```yaml
     schemas:
       sales:
         environments: [dev]
-        comment: Sales data.
+        comment: Salgsdata.
         grants:
           - principal: mitt-team_DATAANALYTIKERE
             privileges: [USE_SCHEMA, SELECT]
@@ -51,65 +52,66 @@ delete it.
             privileges: [USE_SCHEMA, SELECT, MODIFY]
     ```
 
-2. Choose the principal.
+2. Velg principal.
 
-    | Principal | Use it for |
+    | Principal | Bruk den til |
     |---|---|
-    | One of the team's groups | most access: people come and go, the group stays |
-    | An email | one person who is not in a group |
-    | An application ID | a service principal, for example for a job |
+    | En av teamets grupper | det meste av tilgang: folk kommer og går, gruppen består |
+    | En e-postadresse | én person som ikke er med i en gruppe |
+    | En applikasjons-ID | en service principal, for eksempel for en jobb |
 
-3. Choose the privileges.
+3. Velg rettigheter.
 
-    | To let them | Give |
+    | For å la dem | Gi |
     |---|---|
-    | read tables | `USE_SCHEMA`, `SELECT` |
-    | also change data | add `MODIFY` |
-    | also create tables | add `CREATE_TABLE` |
-    | also create volumes | add `CREATE_VOLUME` |
+    | lese tabeller | `USE_SCHEMA`, `SELECT` |
+    | også endre data | legg til `MODIFY` |
+    | også opprette tabeller | legg til `CREATE_TABLE` |
+    | også opprette volumer | legg til `CREATE_VOLUME` |
 
-4. Open a pull request. The plan comment has one `🔑` line per person who gets access. A
-   grant to a group gives one line per member of the group.
-5. Get a review, and merge.
+4. Åpne en pull request. Plankommentaren har én `🔑`-linje per person som får tilgang. En
+   tilgang til en gruppe gir én linje per medlem av gruppen.
+5. Få en i teamet til å se over, og merge.
 
-To take access away, remove the grant, or the privilege, and merge. The plan comment shows
-`🔒`.
+For å ta bort tilgang fjerner du tilgangen, eller rettigheten, og merger. Plankommentaren
+viser `🔒`.
 
-!!! warning "Access given by hand is removed"
-    The grants in the file are all the grants on the schema. Access that someone gave by
-    hand in Databricks is removed at the next deploy. Put it in the file to keep it.
+!!! warning "Tilgang som er gitt for hånd, blir fjernet"
+    Tilgangene i filen er alle tilgangene på skjemaet. Tilgang som noen har gitt for hånd i
+    Databricks, blir fjernet ved neste deploy. Legg den inn i filen for å beholde den.
 
-## Delete a schema
+## Slette et skjema
 
-1. Drop or move the tables and volumes in the schema. A schema that still has content is
-   not deleted.
-2. Remove the schema from `schemas.yml`, or set `environments: []` to keep the definition.
-   Remove its volumes from `volumes.yml` in the same pull request.
-3. Open a pull request. The plan comment starts with a warning box that names the schema.
-4. Merge. The Deploy run stops at "Check for deletes", and nothing is changed.
-5. In GitHub, go to **Actions**, then **Deploy**, then **Run workflow**. Pick the branch
-   `main`, tick the box marked **allow_delete**, and run it.
+1. Slett eller flytt tabellene og volumene i skjemaet. Et skjema som fortsatt har innhold,
+   blir ikke slettet.
+2. Fjern skjemaet fra `schemas.yml`, eller sett `environments: []` for å beholde
+   definisjonen. Fjern volumene til skjemaet fra `volumes.yml` i samme pull request.
+3. Åpne en pull request. Plankommentaren starter med en varselboks som nevner skjemaet.
+4. Merge. Deploy-kjøringen stopper på «Check for deletes», og ingenting blir endret.
+5. I GitHub, gå til **Actions**, så **Deploy**, så **Run workflow**. Velg branchen `main`,
+   kryss av i boksen **allow_delete**, og kjør.
 
-    ![The Run workflow menu on the Deploy page, with the branch main and the allow_delete box](../images/config-repo-allow-delete.png)
+    ![Menyen Run workflow på Deploy-siden, med branchen main og boksen allow_delete](../images/config-repo-allow-delete.png)
 
-If the warning box names a schema you did not mean to delete, put it back in the file before
-you merge.
+Hvis varselboksen nevner et skjema du ikke mente å slette, legger du det tilbake i filen før
+du merger.
 
-## Troubleshooting
+## Feilsøking
 
-| What you see | Do this |
+| Det du ser | Gjør dette |
 |---|---|
-| `Schema and volume names: lowercase letters, digits and "_", starting with a letter.` | rename the schema, for example `Sales-2026` to `sales_2026` |
-| `environments can only be dev, stage and prod ([] = off).` | use only `dev`, `stage` and `prod` in `environments` |
-| `A grant's principal must be an email, a service principal application ID or one of the team's groups` | check the spelling of the group name against `workspace/groups.yml` |
-| `Schema privileges can only be: ...` | use a privilege from the [list](../../referanse/selvbetjening-config-repo.md#privileges-on-a-schema) |
-| The deploy fails with "Could not find principal" | the email does not exist in Databricks. Correct it in a new pull request |
-| The deploy with `allow_delete` fails | the schema still has tables or volumes. Drop them and run the deploy again |
+| `Schema and volume names: lowercase letters, digits and "_", starting with a letter.` | gi skjemaet et nytt navn, for eksempel `Sales-2026` til `sales_2026` |
+| `environments can only be dev, stage and prod ([] = off).` | bruk bare `dev`, `stage` og `prod` i `environments` |
+| `A grant's principal must be an email, a service principal application ID or one of the team's groups` | sjekk at gruppenavnet er skrevet likt som i `workspace/groups.yml` |
+| `Schema privileges can only be: ...` | bruk en rettighet fra [listen](../../referanse/selvbetjening-config-repo.md#rettigheter-pa-et-skjema) |
+| Deployen feiler med «Could not find principal» | e-postadressen finnes ikke i Databricks. Rett den i en ny pull request |
+| Deployen med `allow_delete` feiler | skjemaet har fortsatt tabeller eller volumer. Slett dem og kjør deployen på nytt |
 
-## Related content
+## Relatert innhold
 
-- [Create a volume](opprette-volum.md)
-- [Manage group members](administrere-gruppemedlemmer.md)
-- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#schemasyml): the fields of `schemas.yml` and
-  all the privileges
-- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md): why it works this way
+- [Opprette et volum](opprette-volum.md)
+- [Administrere gruppemedlemmer](administrere-gruppemedlemmer.md)
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#schemasyml):
+  feltene i `schemas.yml` og alle rettighetene
+- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md):
+  hvorfor det fungerer slik

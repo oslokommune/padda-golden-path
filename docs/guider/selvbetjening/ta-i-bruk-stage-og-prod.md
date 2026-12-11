@@ -1,27 +1,27 @@
 ---
-title: Take stage and prod into use
-description: How to create a schema or a volume in stage and prod from the config repo, and how to set group members and data sources there.
+title: Ta i bruk stage og prod
+description: Hvordan du oppretter et skjema eller et volum i stage og prod fra config-repoet, og hvordan du setter gruppemedlemmer og datakilder der.
 diataxis: how-to
 icon: lucide/construction
 ---
 
-# Take stage and prod into use
+# Ta i bruk stage og prod
 
-This guide shows how to choose which environments a schema or a volume is created in: dev,
-stage or prod. You do it from your team's config repo. Each environment is its own
-workspace, and the same files describe all of them.
+Denne veiledningen viser hvordan du velger hvilke miljøer et skjema eller et volum
+opprettes i: dev, stage eller prod. Du gjør det fra teamets config-repo. Hvert miljø er sitt
+eget workspace, og de samme filene beskriver alle.
 
-## Before you begin
+## Før du begynner
 
-Dataspeilet has to switch the environment on for your config repo. A pull request then gets
-a plan comment for that environment, for example `Plan: prod`. If you do not get that
-comment, ask in
+Dataspeilet må slå på miljøet for config-repoet ditt. En pull request får da en
+plankommentar for det miljøet, for eksempel `Plan: prod`. Hvis du ikke får den kommentaren,
+spør i
 [#dig-dataspeilet-support](https://oslokommune.slack.com/archives/C01DE13PLDP).
 
-## Put a schema in another environment
+## Legge et skjema i et annet miljø
 
-1. On a new branch, open `workspace/<color>/schemas.yml` and add the environment to the
-   schema's list.
+1. Åpne `workspace/<farge>/schemas.yml` på en ny branch, og legg til miljøet i listen på
+   skjemaet.
 
     ```yaml
     schemas:
@@ -29,22 +29,21 @@ comment, ask in
         environments: [dev, prod]
     ```
 
-2. Do the same for the schema's volumes in `workspace/<color>/volumes.yml`. A volume can
-   only be in environments where its schema is.
-3. Open a pull request. Read the plan comment for the new environment: it shows
-   `➕ New schema`, and the comment for dev shows "No changes".
-4. Get a review from your team, and merge. Each environment is deployed on its own.
+2. Gjør det samme for volumene til skjemaet i `workspace/<farge>/volumes.yml`. Et volum
+   kan bare være i miljøer der skjemaet er.
+3. Åpne en pull request. Les plankommentaren for det nye miljøet: den viser
+   `➕ New schema`, og kommentaren for dev viser «No changes».
+4. Få en i teamet til å se over, og merge. Hvert miljø deployes for seg.
 
-The grants on the schema are the same in every environment. A grant to a group gives access
-to the members of the group in that environment.
+Tilgangene på skjemaet er de samme i alle miljøer. En tilgang til en gruppe gir tilgang til
+medlemmene av gruppen i det miljøet.
 
-## Set the members and data sources of the environment
+## Sette medlemmer og datakilder for miljøet
 
-Group members and data sources are written per environment, because they differ between
-dev and prod.
+Gruppemedlemmer og datakilder skrives per miljø, fordi de er forskjellige i dev og prod.
 
-1. In `workspace/groups.yml`, fill in the groups under the new environment. See
-   [Manage group members](administrere-gruppemedlemmer.md).
+1. Fyll inn gruppene under det nye miljøet i `workspace/groups.yml`. Se
+   [Administrere gruppemedlemmer](administrere-gruppemedlemmer.md).
 
     ```yaml
     environments:
@@ -56,26 +55,27 @@ dev and prod.
           - john.doe@oslo.kommune.no
     ```
 
-2. In `workspace/data_sources.yml`, add the data sources under the new environment. See
-   [Add a data source](legge-til-datakilde.md).
+2. Legg til datakildene under det nye miljøet i `workspace/data_sources.yml`. Se
+   [Legge til en datakilde](legge-til-datakilde.md).
 
-## Take a schema out of an environment
+## Ta et skjema ut av et miljø
 
-Removing an environment from the list deletes the schema there. Follow
-[Delete a schema](opprette-skjema-og-gi-tilgang.md#delete-a-schema).
+Å fjerne et miljø fra listen sletter skjemaet der. Følg
+[Slette et skjema](opprette-skjema-og-gi-tilgang.md#slette-et-skjema).
 
-## Troubleshooting
+## Feilsøking
 
-| What you see | Do this |
+| Det du ser | Gjør dette |
 |---|---|
-| No plan comment for the environment | Dataspeilet has not switched the environment on for your config repo. Ask in [#dig-dataspeilet-support](https://oslokommune.slack.com/archives/C01DE13PLDP) |
-| `environments can only be dev, stage and prod ([] = off).` | use only `dev`, `stage` and `prod` in the list |
-| `A volume's environments must also be in its schema's environments` | add the environment to the schema too, or remove it from the volume |
-| The plan for the new environment gives nobody access | the groups have no members in that environment. Fill in `workspace/groups.yml` |
+| Ingen plankommentar for miljøet | Dataspeilet har ikke slått på miljøet for config-repoet ditt. Spør i [#dig-dataspeilet-support](https://oslokommune.slack.com/archives/C01DE13PLDP) |
+| `environments can only be dev, stage and prod ([] = off).` | bruk bare `dev`, `stage` og `prod` i listen |
+| `A volume's environments must also be in its schema's environments` | legg til miljøet på skjemaet også, eller fjern det fra volumet |
+| Planen for det nye miljøet gir ingen tilgang | gruppene har ingen medlemmer i det miljøet. Fyll inn `workspace/groups.yml` |
 
-## Related content
+## Relatert innhold
 
-- [Read the plan on a pull request](lese-pull-request-planen.md)
-- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md): all files and fields
-- [Deploy to production with GitHub Actions](../utvikle-og-deploye/deploye-til-produksjon.md):
-  the team's code, not its config
+- [Lese planen på en pull request](lese-pull-request-planen.md)
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md): alle filer og
+  felt
+- [Deploye til produksjon med GitHub Actions](../utvikle-og-deploye/deploye-til-produksjon.md):
+  teamets kode, ikke oppsettet

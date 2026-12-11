@@ -92,12 +92,12 @@ nav = [
       { "Tagging av kostnader" = "guider/overvaake-og-drifte/kostnadstagging.md" },
     ]},
     { "Selvbetjening" = [
-      { "Read the plan on a pull request" = "guider/selvbetjening/lese-pull-request-planen.md" },
-      { "Add a data source" = "guider/selvbetjening/legge-til-datakilde.md" },
-      { "Manage group members" = "guider/selvbetjening/administrere-gruppemedlemmer.md" },
-      { "Create a schema and give access" = "guider/selvbetjening/opprette-skjema-og-gi-tilgang.md" },
-      { "Create a volume" = "guider/selvbetjening/opprette-volum.md" },
-      { "Take stage and prod into use" = "guider/selvbetjening/ta-i-bruk-stage-og-prod.md" },
+      { "Lese planen på en pull request" = "guider/selvbetjening/lese-pull-request-planen.md" },
+      { "Legge til en datakilde" = "guider/selvbetjening/legge-til-datakilde.md" },
+      { "Administrere gruppemedlemmer" = "guider/selvbetjening/administrere-gruppemedlemmer.md" },
+      { "Opprette et skjema og gi tilgang" = "guider/selvbetjening/opprette-skjema-og-gi-tilgang.md" },
+      { "Opprette et volum" = "guider/selvbetjening/opprette-volum.md" },
+      { "Ta i bruk stage og prod" = "guider/selvbetjening/ta-i-bruk-stage-og-prod.md" },
     ]},
   ]},
   { "Referanse" = [

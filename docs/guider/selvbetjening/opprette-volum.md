@@ -1,77 +1,77 @@
 ---
-title: Create a volume
-description: How to add a volume for files to a schema in the config repo, give access to it, and delete it again.
+title: Opprette et volum
+description: Hvordan du legger til et volum for filer i et skjema i config-repoet, gir tilgang til det, og sletter det igjen.
 diataxis: how-to
 icon: lucide/construction
 ---
 
-# Create a volume
+# Opprette et volum
 
-This guide shows how to add a volume, a folder for files inside a schema, in your team's
-config repo.
+Denne veiledningen viser hvordan du legger til et volum, en mappe for filer i et skjema, i
+teamets config-repo.
 
-A volume is for the team's own files. Files from an outside system arrive in the landing
-zone, see [Add a data source](legge-til-datakilde.md).
+Et volum er til teamets egne filer. Filer fra et eksternt system kommer inn i landing
+zonen, se [Legge til en datakilde](legge-til-datakilde.md).
 
-## Before you begin
+## Før du begynner
 
-The schema must be in `workspace/<color>/schemas.yml`, in the environments where you want
-the volume. See [Create a schema and give access](opprette-skjema-og-gi-tilgang.md).
+Skjemaet må stå i `workspace/<farge>/schemas.yml`, i de miljøene der du vil ha volumet. Se
+[Opprette et skjema og gi tilgang](opprette-skjema-og-gi-tilgang.md).
 
-## Create the volume
+## Opprette volumet
 
-1. On a new branch, open `workspace/<color>/volumes.yml`. Add the volume under `volumes:`,
-   and then under its schema.
+1. Åpne `workspace/<farge>/volumes.yml` på en ny branch. Legg til volumet under `volumes:`,
+   og deretter under skjemaet det hører til.
 
     ```yaml
     volumes:
       silver:
         exports:
           environments: [dev]
-          comment: Files for the silver step.
+          comment: Filer for silver-steget.
           grants:
             - principal: mitt-team_DATAANSVARLIGE
               privileges: [READ_VOLUME, WRITE_VOLUME]
     ```
 
-    - `silver` is the schema, and `exports` is the name of the volume. The name follows the
-      same rule as a schema name, and it must be unique in its schema.
-    - `environments` says where the volume is created. Use only environments that the
-      schema is in too.
-    - `comment` says what the volume is for. It is shown in Databricks.
+    - `silver` er skjemaet, og `exports` er navnet på volumet. Navnet følger samme regel
+      som et skjemanavn, og det må være unikt i skjemaet.
+    - `environments` sier hvor volumet opprettes. Bruk bare miljøer som skjemaet også er i.
+    - `comment` sier hva volumet er til. Teksten vises i Databricks.
 
-2. Choose the privileges: `READ_VOLUME` to read files, `WRITE_VOLUME` to add, change and
-   delete files.
-3. Check that each principal also has `USE_SCHEMA` on the schema, in `schemas.yml`.
-4. Open a pull request. The plan comment shows `➕ New volume`.
-5. Get a review from your team, and merge.
+2. Velg rettigheter: `READ_VOLUME` for å lese filer, `WRITE_VOLUME` for å legge til, endre
+   og slette filer.
+3. Sjekk at hver principal også har `USE_SCHEMA` på skjemaet, i `schemas.yml`.
+4. Åpne en pull request. Plankommentaren viser `➕ New volume`.
+5. Få en i teamet til å se over, og merge.
 
-The files are then at `/Volumes/<catalog>/<schema>/<volume>/`, for example
+Filene ligger da i `/Volumes/<katalog>/<skjema>/<volum>/`, for eksempel
 `/Volumes/mitt_team_dev_green/silver/exports/`.
 
-## Delete a volume
+## Slette et volum
 
-!!! warning "The files are deleted with the volume"
-    A volume is deleted also when it has files in it. Copy what you need first.
+!!! warning "Filene slettes sammen med volumet"
+    Et volum blir slettet også når det ligger filer i det. Kopier det du trenger først.
 
-1. Remove the volume from `volumes.yml`, or set `environments: []` to keep the definition.
-2. Open a pull request. The plan comment starts with a warning box that names the volume.
-3. Merge. The Deploy run stops at "Check for deletes", and nothing is changed.
-4. In GitHub, go to **Actions**, then **Deploy**, then **Run workflow**. Pick the branch
-   `main`, tick the box marked **allow_delete**, and run it. The menu is shown in
-   [Delete a schema](opprette-skjema-og-gi-tilgang.md#delete-a-schema).
+1. Fjern volumet fra `volumes.yml`, eller sett `environments: []` for å beholde
+   definisjonen.
+2. Åpne en pull request. Plankommentaren starter med en varselboks som nevner volumet.
+3. Merge. Deploy-kjøringen stopper på «Check for deletes», og ingenting blir endret.
+4. I GitHub, gå til **Actions**, så **Deploy**, så **Run workflow**. Velg branchen `main`,
+   kryss av i boksen **allow_delete**, og kjør. Menyen er vist i
+   [Slette et skjema](opprette-skjema-og-gi-tilgang.md#slette-et-skjema).
 
-## Troubleshooting
+## Feilsøking
 
-| What you see | Do this |
+| Det du ser | Gjør dette |
 |---|---|
-| `Each schema the volumes are listed under must be in the same catalog's schemas.` | add the schema to `schemas.yml` in the same color folder, or correct its name |
-| `A volume's environments must also be in its schema's environments` | add the environment to the schema, or remove it from the volume |
-| `Volume privileges can only be: READ_VOLUME, WRITE_VOLUME, APPLY_TAG.` | move table privileges such as `SELECT` to the schema in `schemas.yml` |
+| `Each schema the volumes are listed under must be in the same catalog's schemas.` | legg til skjemaet i `schemas.yml` i samme fargemappe, eller rett navnet |
+| `A volume's environments must also be in its schema's environments` | legg til miljøet på skjemaet, eller fjern det fra volumet |
+| `Volume privileges can only be: READ_VOLUME, WRITE_VOLUME, APPLY_TAG.` | flytt tabellrettigheter som `SELECT` til skjemaet i `schemas.yml` |
 
-## Related content
+## Relatert innhold
 
-- [Create a schema and give access](opprette-skjema-og-gi-tilgang.md)
-- [Read the plan on a pull request](lese-pull-request-planen.md)
-- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#volumesyml): the fields of `volumes.yml` and
-  the privileges
+- [Opprette et skjema og gi tilgang](opprette-skjema-og-gi-tilgang.md)
+- [Lese planen på en pull request](lese-pull-request-planen.md)
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#volumesyml):
+  feltene i `volumes.yml` og rettighetene

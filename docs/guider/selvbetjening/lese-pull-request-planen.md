@@ -1,29 +1,29 @@
 ---
-title: Read the plan on a pull request
-description: How to review a change in the config repo with the plan comment, handle a failed plan or a delete warning, and check the deploy after the merge.
+title: Lese planen på en pull request
+description: Hvordan du ser over en endring i config-repoet med plankommentaren, håndterer en plan som feilet eller et varsel om sletting, og sjekker deployen etter merge.
 diataxis: how-to
 icon: lucide/construction
 ---
 
-# Read the plan on a pull request
+# Lese planen på en pull request
 
-This guide shows how to review a pull request in your team's config repo with the plan
-comment, and how to check the deploy afterwards.
+Denne veiledningen viser hvordan du ser over en pull request i teamets config-repo med
+plankommentaren, og hvordan du sjekker deployen etterpå.
 
-## Review the plan
+## Se over planen
 
-1. Open the pull request and find the comment `Plan: <environment>`. There is one comment
-   per environment, and it is updated on every push.
-2. Read the status line.
+1. Åpne pull requesten og finn kommentaren `Plan: <miljø>`. Det er én kommentar per miljø,
+   og den oppdateres ved hver push.
+2. Les statuslinjen.
 
-    | Status line | Do this |
+    | Statuslinje | Gjør dette |
     |---|---|
-    | 🟩 No changes | nothing happens in this environment. Check that this is what you expect |
-    | 🟧 ... to add, ... to change, ... to destroy | read the table below the line |
-    | ❌ Terraform plan failed | see [Fix a failed plan](#fix-a-failed-plan) |
+    | 🟩 No changes | ingenting skjer i dette miljøet. Sjekk at det er det du venter |
+    | 🟧 ... to add, ... to change, ... to destroy | les tabellen under linjen |
+    | ❌ Terraform plan failed | se [Rette en plan som feilet](#rette-en-plan-som-feilet) |
 
-3. Read the table line by line, and compare it with what the pull request is meant to do.
-   An example:
+3. Les tabellen linje for linje, og sammenlign med det pull requesten skal gjøre. Et
+   eksempel:
 
     | Where | What changes |
     |---|---|
@@ -31,72 +31,71 @@ comment, and how to check the deploy afterwards.
     | | 🔑 `jane.doe@oslo.kommune.no` gets `SELECT`, `USE_SCHEMA` on schema `sales` |
     | **Groups** | 👤 `john.doe@oslo.kommune.no` added to `mitt-team_DATAANALYTIKERE` |
 
-4. Check each line by its sign.
+4. Sjekk hver linje ut fra tegnet.
 
-    | Sign | Means | Check |
+    | Tegn | Betyr | Sjekk |
     |---|---|---|
-    | ➕ | something new: a schema, a volume, access to the workspace, a data source | is it in the right color and the right environment? |
-    | 🔑 | someone gets access | should this person have it, and no more than this? |
-    | 🔒 | someone loses access | is that intended? |
-    | ✏️ | something changes, for example privileges or a comment | does it match the pull request? |
-    | 👤 / ➖ | a person is added to or removed from a group | is it the right person and the right group? |
-    | ⚠️ | something is deleted, or a person loses access to the workspace | stop, and confirm with the author |
+    | ➕ | noe nytt: et skjema, et volum, tilgang til workspacet, en datakilde | er det i riktig farge og riktig miljø? |
+    | 🔑 | noen får tilgang | skal denne personen ha den, og ikke mer enn dette? |
+    | 🔒 | noen mister tilgang | er det meningen? |
+    | ✏️ | noe endres, for eksempel rettigheter eller en kommentar | stemmer det med pull requesten? |
+    | 👤 / ➖ | en person legges til i eller fjernes fra en gruppe | er det riktig person og riktig gruppe? |
+    | ⚠️ | noe slettes, eller en person mister tilgang til workspacet | stopp, og avklar med forfatteren |
 
-5. Look for lines you did not expect, and for changes in an environment you did not mean
-   to touch.
-6. Approve when the table matches the intent of the pull request.
+5. Se etter linjer du ikke ventet, og etter endringer i et miljø du ikke mente å røre.
+6. Godkjenn når tabellen stemmer med hensikten til pull requesten.
 
-Review the plan and not only the YAML. One changed line in `groups.yml` can give a person
-access to many schemas, and only the plan shows that.
+Se over planen, og ikke bare YAML-filene. Én endret linje i `groups.yml` kan gi en person
+tilgang til mange skjemaer, og det er bare planen som viser det.
 
-## Fix a failed plan
+## Rette en plan som feilet
 
-A mistake in the files shows up in the pull request itself, in one of two places.
+En feil i filene vises i selve pull requesten, på ett av to steder.
 
-| Where | What it catches |
+| Hvor | Hva den fanger |
 |---|---|
-| The plan comment, with the status line ❌ Terraform plan failed | a name, an environment, a principal or a privilege that breaks a rule |
-| The check **Validate**, in the list of checks at the bottom of the pull request | YAML that is not valid, an unknown file or folder in `workspace/`, a wrong shape in `groups.yml` |
+| Plankommentaren, med statuslinjen ❌ Terraform plan failed | et navn, et miljø, en principal eller en rettighet som bryter en regel |
+| Sjekken **Validate**, i listen over sjekker nederst i pull requesten | YAML som ikke er gyldig, en ukjent fil eller mappe i `workspace/`, feil form i `groups.yml` |
 
-1. For a failed plan, open **Show error** in the comment. For a failed check, click
-   **Validate** in the list of checks.
-2. Find the message. It names the rule that was broken, for example a principal that is not
-   one of the team's groups. The guide for each task has a troubleshooting table with the
-   common messages.
-3. Correct the file and push. The comment and the check are updated.
+1. For en plan som feilet: åpne **Show error** i kommentaren. For en sjekk som feilet:
+   klikk på **Validate** i listen over sjekker.
+2. Finn meldingen. Den sier hvilken regel som er brutt, for eksempel en principal som ikke
+   er en av teamets grupper. Veiledningen for hver oppgave har en feilsøkingstabell med de
+   vanlige meldingene.
+3. Rett filen og push. Kommentaren og sjekken oppdateres.
 
-To catch what **Validate** checks before you push, run `make check` in the repository. The
-rules of the plan are only checked in the pull request.
+For å fange det **Validate** sjekker før du pusher, kjør `make check` i repoet. Reglene i
+planen sjekkes bare i pull requesten.
 
-## Handle a delete warning
+## Håndtere et varsel om sletting
 
-A plan that deletes a schema or a volume starts with a warning box that lists what is
-deleted.
+En plan som sletter et skjema eller et volum, starter med en varselboks som lister opp det
+som slettes.
 
-- If the delete is not intended, put the schema or volume back in the file and push.
-- If it is intended, merge. The deploy then stops before it deletes anything. Finish the
-  delete as described in
-  [Delete a schema](opprette-skjema-og-gi-tilgang.md#delete-a-schema) or
-  [Delete a volume](opprette-volum.md#delete-a-volume).
+- Hvis slettingen ikke er meningen, legg skjemaet eller volumet tilbake i filen og push.
+- Hvis den er meningen, merge. Deployen stopper da før den sletter noe. Fullfør slettingen
+  slik det er beskrevet i
+  [Slette et skjema](opprette-skjema-og-gi-tilgang.md#slette-et-skjema) eller
+  [Slette et volum](opprette-volum.md#slette-et-volum).
 
-## Check the deploy after the merge
+## Sjekke deployen etter merge
 
-1. In GitHub, go to **Actions** and open the **Deploy** run for your merge.
-2. Read the summary. It has one part per environment, `Deploy: <environment>`, with the same
-   table as the plan comment.
-3. If the run is red, open the failed step.
+1. I GitHub, gå til **Actions** og åpne **Deploy**-kjøringen for din merge.
+2. Les oppsummeringen. Den har én del per miljø, `Deploy: <miljø>`, med samme tabell som
+   plankommentaren.
+3. Hvis kjøringen er rød, åpne steget som feilet.
 
-    | The run fails at | Cause | Do this |
+    | Kjøringen feiler i | Årsak | Gjør dette |
     |---|---|---|
-    | Check for deletes | the merge deletes a schema or a volume | run **Deploy** by hand on `main` with **allow_delete** ticked, or put it back in the file |
-    | Terraform apply | an email that does not exist in Databricks | correct the email in a new pull request |
-    | Terraform apply, with `allow_delete` | the schema still has tables or volumes | drop them, and run the deploy again |
+    | Check for deletes | mergen sletter et skjema eller et volum | kjør **Deploy** for hånd på `main` med **allow_delete** krysset av, eller legg det tilbake i filen |
+    | Terraform apply | en e-postadresse som ikke finnes i Databricks | rett e-postadressen i en ny pull request |
+    | Terraform apply, med `allow_delete` | skjemaet har fortsatt tabeller eller volumer | slett dem, og kjør deployen på nytt |
 
-## Related content
+## Relatert innhold
 
-- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#the-plan-comment): the plan comment in the
-  reference
-- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md#trade-offs-and-limitations):
-  what the plan cannot see
-- [Create a schema and give access](opprette-skjema-og-gi-tilgang.md)
-- [Manage group members](administrere-gruppemedlemmer.md)
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#plankommentaren):
+  plankommentaren i referansen
+- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md#avveininger-og-begrensninger):
+  hva planen ikke kan se
+- [Opprette et skjema og gi tilgang](opprette-skjema-og-gi-tilgang.md)
+- [Administrere gruppemedlemmer](administrere-gruppemedlemmer.md)

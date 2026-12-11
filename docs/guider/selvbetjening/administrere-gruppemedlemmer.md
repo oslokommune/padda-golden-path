@@ -1,26 +1,26 @@
 ---
-title: Manage group members
-description: How to add and remove people in the team's groups in the config repo, and so give or take away access to the workspace and its data.
+title: Administrere gruppemedlemmer
+description: Hvordan du legger til og fjerner personer i teamets grupper i config-repoet, og slik gir eller tar bort tilgang til workspacet og dataene.
 diataxis: how-to
 icon: lucide/construction
 ---
 
-# Manage group members
+# Administrere gruppemedlemmer
 
-This guide shows how to add a person to one of your team's groups, and how to remove them,
-in the config repo. The groups are local groups in your team's Databricks workspace, and
-Dataspeilet creates them. A member of a group can open the workspace and gets every grant
-that is given to the group in `schemas.yml` and `volumes.yml`.
+Denne veiledningen viser hvordan du legger til en person i en av teamets grupper, og
+hvordan du fjerner personen, i config-repoet. Gruppene er lokale grupper i teamets
+Databricks-workspace, og Dataspeilet oppretter dem. Et medlem av en gruppe kan åpne
+workspacet og får alle tilgangene som er gitt til gruppen i `schemas.yml` og `volumes.yml`.
 
-## Before you begin
+## Før du begynner
 
-The person must exist as a user in Databricks. Users come from Entra ID, see
-[How to get access](../../kom-i-gang/slik-faar-du-tilgang.md).
+Personen må finnes som bruker i Databricks. Brukere kommer fra Entra ID, se
+[Slik får du tilgang](../../kom-i-gang/slik-faar-du-tilgang.md).
 
-## Add a person
+## Legge til en person
 
-1. On a new branch, open `workspace/groups.yml`.
-2. Add the email under the group, in the right environment.
+1. Åpne `workspace/groups.yml` på en ny branch.
+2. Legg til e-postadressen under gruppen, i riktig miljø.
 
     ```yaml
     environments:
@@ -32,39 +32,40 @@ The person must exist as a user in Databricks. Users come from Entra ID, see
         mitt-team_DATAANSVARLIGE: []
     ```
 
-    A group without members is written as `[]`.
+    En gruppe uten medlemmer skrives som `[]`.
 
-3. Open a pull request, and check the plan comment. For a new person it shows:
-    - `👤` the person is added to the group
-    - `➕` the person gets access to the workspace, if they did not have it
-    - `🔑` one line for each schema and volume the group has access to
-4. Get a review from your team, and merge.
+3. Åpne en pull request, og sjekk plankommentaren. For en ny person viser den:
+    - `👤` personen legges til i gruppen
+    - `➕` personen får tilgang til workspacet, hvis personen ikke hadde det fra før
+    - `🔑` én linje for hvert skjema og volum gruppen har tilgang til
+4. Få en i teamet til å se over, og merge.
 
-## Remove a person
+## Fjerne en person
 
-1. Remove the email from the group in `workspace/groups.yml`.
-2. Open a pull request, and check the plan comment. It shows `➖` for the group and `🔒` for
-   the access the person loses.
-3. Get a review, and merge.
+1. Fjern e-postadressen fra gruppen i `workspace/groups.yml`.
+2. Åpne en pull request, og sjekk plankommentaren. Den viser `➖` for gruppen og `🔒` for
+   tilgangen personen mister.
+3. Få en i teamet til å se over, og merge.
 
-!!! warning "Removed from every group means no workspace access"
-    A person who is no longer in any of the groups loses access to the workspace. The plan
-    comment then shows `⚠️ ... loses access to the workspace`.
+!!! warning "Fjernet fra alle grupper betyr ingen tilgang til workspacet"
+    En person som ikke lenger er med i noen av gruppene, mister tilgangen til workspacet.
+    Plankommentaren viser da `⚠️ ... loses access to the workspace`.
 
-## Troubleshooting
+## Feilsøking
 
-| What you see | Do this |
+| Det du ser | Gjør dette |
 |---|---|
-| `members must be a list (use [] for none)` | write `[]` after a group that has no members |
-| `unknown environment(s)` | use `dev`, `stage` or `prod` |
-| The deploy fails with "Principal not found in account" | the email does not exist in Databricks. Nobody was created or invited. Correct the email in a new pull request |
-| A person is in the group in Databricks, but not in `groups.yml` | they were added by hand in Databricks. The config repo removes only the members that it added itself. A workspace admin has to remove them in Databricks |
+| `members must be a list (use [] for none)` | skriv `[]` etter en gruppe som ikke har medlemmer |
+| `unknown environment(s)` | bruk `dev`, `stage` eller `prod` |
+| Deployen feiler med «Principal not found in account» | e-postadressen finnes ikke i Databricks. Ingen ble opprettet eller invitert. Rett e-postadressen i en ny pull request |
+| En person er med i gruppen i Databricks, men står ikke i `groups.yml` | personen er lagt til for hånd i Databricks. Config-repoet fjerner bare de medlemmene det selv har lagt til. En workspace-administrator må fjerne personen i Databricks |
 
-## Related content
+## Relatert innhold
 
-- [Create a schema and give access](opprette-skjema-og-gi-tilgang.md): give a group access
-  to data
-- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md#groups-today-and-where-they-are-going):
-  why the groups work this way
-- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#groupsyml): the rules for `groups.yml`
-- [Roles and permissions](../../referanse/roller-og-rettigheter.md)
+- [Opprette et skjema og gi tilgang](opprette-skjema-og-gi-tilgang.md): gi en gruppe
+  tilgang til data
+- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md#grupper-i-dag-og-veien-videre):
+  hvorfor gruppene fungerer slik
+- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#groupsyml):
+  reglene for `groups.yml`
+- [Roller og rettigheter](../../referanse/roller-og-rettigheter.md)

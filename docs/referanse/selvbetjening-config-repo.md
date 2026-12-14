@@ -1,15 +1,14 @@
 ---
-title: Selvbetjening config repo
+title: Selvbetjent konfigurasjon
 description: Filene i et teams config-repo, feltene i dem, de tillatte rettighetene, sjekkene på en pull request og tegnene i plankommentaren.
 diataxis: reference
-icon: lucide/construction
 ---
 
-# Selvbetjening config repo
+# Selvbetjent konfigurasjon
 
 Denne siden lister opp filene et team redigerer i config-repoet sitt, feltene i hver fil,
 og sjekkene som kjøres på dem. Hvorfor det fungerer slik, er forklart i
-[Selvbetjening config repo](../om-plattformen/konsepter/selvbetjening-config-repo.md).
+[Selvbetjent konfigurasjon](../om-plattformen/konsepter/selvbetjening-config-repo.md).
 Stegene for hver oppgave finner du i veiledningene under «Selvbetjening». Start med
 [Lese planen på en pull request](../guider/selvbetjening/lese-pull-request-planen.md).
 
@@ -59,9 +58,9 @@ Hver fargemappe hører til én katalog. Dataspeilet oppretter katalogene.
 
 ```yaml
 schemas:
-  sales:
+  barnehage:
     environments: [dev]
-    comment: Salgsdata.
+    comment: Data om barnehager.
     grants:
       - principal: mitt-team_DATAANALYTIKERE
         privileges: [USE_SCHEMA, SELECT]
@@ -225,7 +224,12 @@ For stegene, se [Legge til en datakilde](../guider/selvbetjening/legge-til-datak
 | Pull request | de samme sjekkene, og en Terraform-plan for hvert miljø med reglene for navn, miljøer, principaler og rettigheter |
 | Deploy etter merge | at hver e-postadresse finnes i Databricks, og at ingen skjemaer eller volumer slettes uten `allow_delete` |
 
-`make check` trenger `uv`, `yq` (mikefarah, versjon 4) og `terraform`, og ingen innlogging.
+`make check` trenger ingen innlogging, men disse verktøyene må være installert:
+
+- [`uv`](https://docs.astral.sh/uv/)
+- [`yq`](https://github.com/mikefarah/yq), versjon 4. Det finnes flere verktøy som heter
+  `yq`. Dette er det som er laget av Mike Farah; de andre har en annen syntaks.
+- [`terraform`](https://developer.hashicorp.com/terraform/install)
 
 En e-postadresse som ikke finnes i Databricks, kommer gjennom pull requesten. Deployen
 feiler på den, og ingen blir opprettet eller invitert.
@@ -270,7 +274,7 @@ Hvordan du ser over en endring med kommentaren, står i
 
 ## Relatert innhold
 
-- [Selvbetjening config repo](../om-plattformen/konsepter/selvbetjening-config-repo.md):
+- [Selvbetjent konfigurasjon](../om-plattformen/konsepter/selvbetjening-config-repo.md):
   hvorfor det fungerer slik
 - [Opprette et skjema og gi tilgang](../guider/selvbetjening/opprette-skjema-og-gi-tilgang.md)
 - [Roller og rettigheter](roller-og-rettigheter.md): hva hver rolle kan gjøre

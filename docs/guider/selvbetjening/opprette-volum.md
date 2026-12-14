@@ -2,7 +2,6 @@
 title: Opprette et volum
 description: Hvordan du legger til et volum for filer i et skjema i config-repoet, gir tilgang til det, og sletter det igjen.
 diataxis: how-to
-icon: lucide/construction
 ---
 
 # Opprette et volum
@@ -42,7 +41,7 @@ Skjemaet må stå i `workspace/<farge>/schemas.yml`, i de miljøene der du vil h
 2. Velg rettigheter: `READ_VOLUME` for å lese filer, `WRITE_VOLUME` for å legge til, endre
    og slette filer.
 3. Sjekk at hver principal også har `USE_SCHEMA` på skjemaet, i `schemas.yml`.
-4. Åpne en pull request. Plankommentaren viser `➕ New volume`.
+4. Åpne en pull request. Plankommentaren viser ➕ `New volume`.
 5. Få en i teamet til å se over, og merge.
 
 Filene ligger da i `/Volumes/<katalog>/<skjema>/<volum>/`, for eksempel
@@ -63,15 +62,21 @@ Filene ligger da i `/Volumes/<katalog>/<skjema>/<volum>/`, for eksempel
 
 ## Feilsøking
 
-| Det du ser | Gjør dette |
-|---|---|
-| `Each schema the volumes are listed under must be in the same catalog's schemas.` | legg til skjemaet i `schemas.yml` i samme fargemappe, eller rett navnet |
-| `A volume's environments must also be in its schema's environments` | legg til miljøet på skjemaet, eller fjern det fra volumet |
-| `Volume privileges can only be: READ_VOLUME, WRITE_VOLUME, APPLY_TAG.` | flytt tabellrettigheter som `SELECT` til skjemaet i `schemas.yml` |
+??? failure "`Each schema the volumes are listed under must be in the same catalog's schemas.`"
+
+    Legg til skjemaet i `schemas.yml` i samme fargemappe, eller rett navnet.
+
+??? failure "`A volume's environments must also be in its schema's environments`"
+
+    Legg til miljøet på skjemaet, eller fjern det fra volumet.
+
+??? failure "`Volume privileges can only be: READ_VOLUME, WRITE_VOLUME, APPLY_TAG.`"
+
+    Flytt tabellrettigheter som `SELECT` til skjemaet i `schemas.yml`.
 
 ## Relatert innhold
 
 - [Opprette et skjema og gi tilgang](opprette-skjema-og-gi-tilgang.md)
 - [Lese planen på en pull request](lese-pull-request-planen.md)
-- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#volumesyml):
+- [Selvbetjent konfigurasjon](../../referanse/selvbetjening-config-repo.md#volumesyml):
   feltene i `volumes.yml` og rettighetene

@@ -2,7 +2,6 @@
 title: Opprette et skjema og gi tilgang
 description: Hvordan du legger til et skjema i config-repoet, gir en gruppe eller en person tilgang til det, og sletter det igjen.
 diataxis: how-to
-icon: lucide/construction
 ---
 
 # Opprette et skjema og gi tilgang
@@ -19,12 +18,12 @@ til det, og sletter det.
 
     ```yaml
     schemas:
-      sales:
+      barnehage:
         environments: [dev]
-        comment: Salgsdata.
+        comment: Data om barnehager.
     ```
 
-    - Navnet, her `sales`: små bokstaver, tall og `_`, og det må starte med en bokstav.
+    - Navnet, her `barnehage`: små bokstaver, tall og `_`, og det må starte med en bokstav.
     - `environments` sier hvor skjemaet opprettes: `dev`, `stage`, `prod`. Feltet er
       påkrevd. `[]` betyr at skjemaet ikke opprettes noe sted.
     - `comment` sier hva skjemaet er til. Teksten vises i Databricks.
@@ -32,7 +31,7 @@ til det, og sletter det.
     For å slå på et av skjemaene som et nytt config-repo kommer med (`bronze`, `silver`,
     `gold`), endrer du `environments: []` til `environments: [dev]`.
 
-3. Åpne en pull request. Plankommentaren viser `➕ New schema`. Se
+3. Åpne en pull request. Plankommentaren viser ➕ `New schema`. Se
    [Lese planen på en pull request](lese-pull-request-planen.md).
 4. Få en i teamet til å se over, og merge. Skjemaet finnes når Deploy-kjøringen er grønn.
 
@@ -42,9 +41,9 @@ til det, og sletter det.
 
     ```yaml
     schemas:
-      sales:
+      barnehage:
         environments: [dev]
-        comment: Salgsdata.
+        comment: Data om barnehager.
         grants:
           - principal: mitt-team_DATAANALYTIKERE
             privileges: [USE_SCHEMA, SELECT]
@@ -60,21 +59,16 @@ til det, og sletter det.
     | En e-postadresse | én person som ikke er med i en gruppe |
     | En applikasjons-ID | en service principal, for eksempel for en jobb |
 
-3. Velg rettigheter.
+3. Velg rettigheter. For å lese tabeller trengs `USE_SCHEMA` og `SELECT`. Alle
+   rettighetene, og hva de tillater, står i
+   [referansen](../../referanse/selvbetjening-config-repo.md#rettigheter-pa-et-skjema).
 
-    | For å la dem | Gi |
-    |---|---|
-    | lese tabeller | `USE_SCHEMA`, `SELECT` |
-    | også endre data | legg til `MODIFY` |
-    | også opprette tabeller | legg til `CREATE_TABLE` |
-    | også opprette volumer | legg til `CREATE_VOLUME` |
-
-4. Åpne en pull request. Plankommentaren har én `🔑`-linje per person som får tilgang. En
+4. Åpne en pull request. Plankommentaren har én 🔑-linje per person som får tilgang. En
    tilgang til en gruppe gir én linje per medlem av gruppen.
 5. Få en i teamet til å se over, og merge.
 
 For å ta bort tilgang fjerner du tilgangen, eller rettigheten, og merger. Plankommentaren
-viser `🔒`.
+viser 🔒.
 
 !!! warning "Tilgang som er gitt for hånd, blir fjernet"
     Tilgangene i filen er alle tilgangene på skjemaet. Tilgang som noen har gitt for hånd i
@@ -98,20 +92,37 @@ du merger.
 
 ## Feilsøking
 
-| Det du ser | Gjør dette |
-|---|---|
-| `Schema and volume names: lowercase letters, digits and "_", starting with a letter.` | gi skjemaet et nytt navn, for eksempel `Sales-2026` til `sales_2026` |
-| `environments can only be dev, stage and prod ([] = off).` | bruk bare `dev`, `stage` og `prod` i `environments` |
-| `A grant's principal must be an email, a service principal application ID or one of the team's groups` | sjekk at gruppenavnet er skrevet likt som i `workspace/groups.yml` |
-| `Schema privileges can only be: ...` | bruk en rettighet fra [listen](../../referanse/selvbetjening-config-repo.md#rettigheter-pa-et-skjema) |
-| Deployen feiler med «Could not find principal» | e-postadressen finnes ikke i Databricks. Rett den i en ny pull request |
-| Deployen med `allow_delete` feiler | skjemaet har fortsatt tabeller eller volumer. Slett dem og kjør deployen på nytt |
+??? failure "`Schema and volume names: lowercase letters, digits and ...`"
+
+    Navnet bryter regelen: små bokstaver, tall og `_`, og det må starte med en bokstav. Gi
+    skjemaet et nytt navn, for eksempel `Barnehage-2026` til `barnehage_2026`.
+
+??? failure "`environments can only be dev, stage and prod ([] = off).`"
+
+    Bruk bare `dev`, `stage` og `prod` i `environments`.
+
+??? failure "`A grant's principal must be an email, a service principal application ID or one of the team's groups`"
+
+    Sjekk at gruppenavnet er skrevet likt som i `workspace/groups.yml`.
+
+??? failure "`Schema privileges can only be: ...`"
+
+    Bruk en rettighet fra
+    [listen](../../referanse/selvbetjening-config-repo.md#rettigheter-pa-et-skjema).
+
+??? failure "Deployen feiler med «Could not find principal»"
+
+    E-postadressen finnes ikke i Databricks. Rett den i en ny pull request.
+
+??? failure "Deployen med `allow_delete` feiler"
+
+    Skjemaet har fortsatt tabeller eller volumer. Slett dem og kjør deployen på nytt.
 
 ## Relatert innhold
 
 - [Opprette et volum](opprette-volum.md)
 - [Administrere gruppemedlemmer](administrere-gruppemedlemmer.md)
-- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#schemasyml):
+- [Selvbetjent konfigurasjon](../../referanse/selvbetjening-config-repo.md#schemasyml):
   feltene i `schemas.yml` og alle rettighetene
-- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md):
+- [Selvbetjent konfigurasjon](../../om-plattformen/konsepter/selvbetjening-config-repo.md):
   hvorfor det fungerer slik

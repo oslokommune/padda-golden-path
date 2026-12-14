@@ -2,13 +2,12 @@
 title: Lese planen på en pull request
 description: Hvordan du ser over en endring i config-repoet med plankommentaren, håndterer en plan som feilet eller et varsel om sletting, og sjekker deployen etter merge.
 diataxis: how-to
-icon: lucide/construction
 ---
 
 # Lese planen på en pull request
 
 Denne veiledningen viser hvordan du ser over en pull request i teamets config-repo med
-plankommentaren, og hvordan du sjekker deployen etterpå.
+plankommentarene, og hvordan du sjekker deployen etterpå.
 
 ## Se over planen
 
@@ -22,25 +21,26 @@ plankommentaren, og hvordan du sjekker deployen etterpå.
     | 🟧 ... to add, ... to change, ... to destroy | les tabellen under linjen |
     | ❌ Terraform plan failed | se [Rette en plan som feilet](#rette-en-plan-som-feilet) |
 
-3. Les tabellen linje for linje, og sammenlign med det pull requesten skal gjøre. Et
-   eksempel:
+3. Les tabellen linje for linje, og sammenlign med det pull requesten skal gjøre.
+   Plankommentaren er skrevet på engelsk. Et eksempel:
 
     | Where | What changes |
     |---|---|
-    | **Green catalog** | ➕ New schema `sales` |
-    | | 🔑 `jane.doe@oslo.kommune.no` gets `SELECT`, `USE_SCHEMA` on schema `sales` |
-    | **Groups** | 👤 `john.doe@oslo.kommune.no` added to `mitt-team_DATAANALYTIKERE` |
+    | **Green catalog** | ➕ New schema `barnehage` |
+    | | 🔑 `kari.nordmann@oslo.kommune.no` gets `SELECT`, `USE_SCHEMA` on schema `barnehage` |
+    | **Groups** | 👤 `ola.nordmann@oslo.kommune.no` added to `mitt-team_DATAANALYTIKERE` |
 
-4. Sjekk hver linje ut fra tegnet.
+4. Sjekk hver linje ut fra tegnet den starter med. Hva tegnene betyr, står i
+   [referansen](../../referanse/selvbetjening-config-repo.md#plankommentaren).
 
-    | Tegn | Betyr | Sjekk |
-    |---|---|---|
-    | ➕ | noe nytt: et skjema, et volum, tilgang til workspacet, en datakilde | er det i riktig farge og riktig miljø? |
-    | 🔑 | noen får tilgang | skal denne personen ha den, og ikke mer enn dette? |
-    | 🔒 | noen mister tilgang | er det meningen? |
-    | ✏️ | noe endres, for eksempel rettigheter eller en kommentar | stemmer det med pull requesten? |
-    | 👤 / ➖ | en person legges til i eller fjernes fra en gruppe | er det riktig person og riktig gruppe? |
-    | ⚠️ | noe slettes, eller en person mister tilgang til workspacet | stopp, og avklar med forfatteren |
+    | Tegn | Sjekk |
+    |---|---|
+    | ➕ | er det i riktig farge og riktig miljø? |
+    | 🔑 | skal denne personen ha tilgangen, og ikke mer enn dette? |
+    | 🔒 | er det meningen at tilgangen fjernes? |
+    | ✏️ | stemmer endringen med pull requesten? |
+    | 👤 / ➖ | er det riktig person og riktig gruppe? |
+    | ⚠️ | stopp, og avklar med forfatteren |
 
 5. Se etter linjer du ikke ventet, og etter endringer i et miljø du ikke mente å røre.
 6. Godkjenn når tabellen stemmer med hensikten til pull requesten.
@@ -60,8 +60,8 @@ En feil i filene vises i selve pull requesten, på ett av to steder.
 1. For en plan som feilet: åpne **Show error** i kommentaren. For en sjekk som feilet:
    klikk på **Validate** i listen over sjekker.
 2. Finn meldingen. Den sier hvilken regel som er brutt, for eksempel en principal som ikke
-   er en av teamets grupper. Veiledningen for hver oppgave har en feilsøkingstabell med de
-   vanlige meldingene.
+   er en av teamets grupper. Veiledningen for hver oppgave har et avsnitt «Feilsøking»
+   med de vanligste meldingene.
 3. Rett filen og push. Kommentaren og sjekken oppdateres.
 
 For å fange det **Validate** sjekker før du pusher, kjør `make check` i repoet. Reglene i
@@ -93,9 +93,9 @@ som slettes.
 
 ## Relatert innhold
 
-- [Selvbetjening config repo](../../referanse/selvbetjening-config-repo.md#plankommentaren):
+- [Selvbetjent konfigurasjon](../../referanse/selvbetjening-config-repo.md#plankommentaren):
   plankommentaren i referansen
-- [Selvbetjening config repo](../../om-plattformen/konsepter/selvbetjening-config-repo.md#avveininger-og-begrensninger):
+- [Selvbetjent konfigurasjon](../../om-plattformen/konsepter/selvbetjening-config-repo.md#avveininger-og-begrensninger):
   hva planen ikke kan se
 - [Opprette et skjema og gi tilgang](opprette-skjema-og-gi-tilgang.md)
 - [Administrere gruppemedlemmer](administrere-gruppemedlemmer.md)

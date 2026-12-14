@@ -1,16 +1,15 @@
 ---
-title: Selvbetjening config repo
+title: Selvbetjent konfigurasjon
 description: Hvorfor et team styrer skjemaer, tilgang, gruppemedlemmer og datakilder i sitt eget config-repo, og hvordan arbeidet er delt mellom teamet og Dataspeilet.
 diataxis: explanation
-icon: lucide/construction
 ---
 
-# Selvbetjening config repo
+# Selvbetjent konfigurasjon
 
-Et selvbetjening config repo, eller bare config-repo, er et GitHub-repo der et team
-beskriver sitt eget oppsett i Databricks i YAML-filer: skjemaer og volumer, hvem som har
-tilgang til dem, hvem som er med i teamets grupper, og hvilke eksterne systemer som kan
-sende filer til landing zonen. En endring gjøres med en pull request, og den settes opp
+Et selvbetjent konfigurasjons-repository, eller bare config-repo, er et GitHub-repo der et
+team beskriver sitt eget oppsett i Databricks i YAML-filer: skjemaer og volumer, hvem som
+har tilgang til dem, hvem som er med i teamets grupper, og hvilke eksterne systemer som
+kan sende filer til landing zonen. En endring gjøres med en pull request, og den utføres
 automatisk etter merge. Denne siden forklarer hvorfor det fungerer slik, hvem som eier hva,
 og hvilke begrensninger som er der med vilje.
 
@@ -38,10 +37,10 @@ Hvert team har ett config-repo. Det er laget fra en mal som Dataspeilet vedlikeh
     filene. En endring utenfor `workspace/` må godkjennes av Dataspeilet, og den blir
     overskrevet ved neste oppdatering av malen.
 
-Pull requesten er midtpunktet. Når den åpnes, blir filene sjekket, og en plan blir lagt inn
-som en kommentar. Planen sier med vanlige ord hva som vil endre seg, for eksempel at en
-person får lesetilgang til et skjema. Ingenting er endret på det tidspunktet. Endringen
-skjer etter merge.
+Alle endringer gjøres med en pull request. Når en pull request åpnes, sjekkes filene
+automatisk, og en plan legges inn som en kommentar. Planen forklarer med ord hva som vil
+endre seg, for eksempel at en person får lesetilgang til et skjema. Ingenting endres før
+pull requesten er merget.
 
 ## Hvorfor et repo og ikke en bestilling
 
@@ -61,12 +60,9 @@ over den, og ingen venter på et annet team.
   feil gruppenavn eller en linje som mangler, vises som en feil i pull requesten, ikke som
   en overraskelse i Databricks.
 - **Samme oppsett i alle miljøer.** Et skjema beskrives én gang og slås på per miljø, så
-  dev, stage og prod ikke sklir fra hverandre.
+  `dev`, `stage` og `prod` ikke sklir fra hverandre.
 
 ## Hvem eier hva
-
-Dataspeilet bygger huset og rommene. Teamet bestemmer hva som skal stå i hvert rom, og hvem
-som får nøkkel.
 
 | | Dataspeilet | Teamet ditt, i config-repoet |
 |---|---|---|
@@ -75,7 +71,7 @@ som får nøkkel.
 | Tilgang til data | lar alle i workspacet bruke katalogene | bestemmer hvem som får tilgang til hvert skjema og volum |
 | Grupper | oppretter teamets tre grupper | bestemmer hvem som er med i dem |
 | Landing zone | oppretter bøtta og begrenser hva en avsender kan gjøre | legger til datakildene som kan sende filer |
-| Miljøer | slår på dev, stage og prod for teamet | velger hvor hvert skjema og volum opprettes |
+| Miljøer | slår på `dev`, `stage` og `prod` for teamet | velger hvor hvert skjema og volum opprettes |
 | Malen | vedlikeholder arbeidsflytene og Terraform-koden | ser over sin egen YAML |
 
 Fordelingen følger én regel: teamet eier det som krever kunnskap om teamets data, og
@@ -175,7 +171,7 @@ område. Det er dette som gjør det trygt å la et team godkjenne sine egne endr
 - [Legge til en datakilde](../../guider/selvbetjening/legge-til-datakilde.md)
 - [Ta i bruk stage og prod](../../guider/selvbetjening/ta-i-bruk-stage-og-prod.md)
 - [Lese planen på en pull request](../../guider/selvbetjening/lese-pull-request-planen.md)
-- [Referanse for selvbetjening config repo](../../referanse/selvbetjening-config-repo.md):
+- [Referanse for selvbetjent konfigurasjon](../../referanse/selvbetjening-config-repo.md):
   filene, feltene, rettighetene og sjekkene
 - [Roller og tilgangsstyring](roller-og-tilgangsstyring.md): hvorfor tilgang følger roller
   og grupper

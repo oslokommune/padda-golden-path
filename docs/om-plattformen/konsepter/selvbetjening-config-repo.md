@@ -87,8 +87,11 @@ Det kan virke strengt, men alternativet er to kilder som sakte blir uenige. Hvis
 kan komme både fra filene og fra klikk i Databricks, svarer ikke filene lenger på
 spørsmålet «hvem kan lese dette skjemaet?». Én kilde holder svaret riktig og konsekvent.
 
-Gruppemedlemmer fungerer litt annerledes. Config-repoet styrer bare de medlemskapene som
-står i filene. En person som er lagt til i en gruppe for hånd, blir ikke fjernet.
+Gruppemedlemmer fungerer litt annerledes, fordi de styres på en annen måte. Tilgangen på
+et skjema eller volum styres som én samlet liste, og alt som ikke står i listen, blir
+fjernet. Medlemskap styres ett og ett. Config-repoet legger til og fjerner bare de
+medlemskapene som står i filene, og kjenner ikke til de andre. En person som er lagt til i
+en gruppe for hånd, blir derfor ikke fjernet.
 
 ## Grupper i dag, og veien videre
 

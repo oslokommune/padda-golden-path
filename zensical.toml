@@ -60,6 +60,14 @@ nav = [
       { "Håndtere secrets" = "guider/utvikle-og-deploye/haandtere-secrets.md" },
       { "Deploye til produksjon med GitHub Actions" = "guider/utvikle-og-deploye/deploye-til-produksjon.md" },
     ]},
+    { "Selvbetjening" = [
+      { "Lese planen på en pull request" = "guider/selvbetjening/lese-pull-request-planen.md" },
+      { "Legge til en datakilde" = "guider/selvbetjening/legge-til-datakilde.md" },
+      { "Administrere gruppemedlemmer" = "guider/selvbetjening/administrere-gruppemedlemmer.md" },
+      { "Opprette et skjema og gi tilgang" = "guider/selvbetjening/opprette-skjema-og-gi-tilgang.md" },
+      { "Opprette et volum" = "guider/selvbetjening/opprette-volum.md" },
+      { "Ta i bruk stage og prod" = "guider/selvbetjening/ta-i-bruk-stage-og-prod.md" },
+    ]},
     { "Hente inn data" = [
       { "Laste opp filer til landing zone" = "guider/hente-inn-data/laste-opp-til-landing-zone.md" },
       { "Sette opp Auto Loader" = "guider/hente-inn-data/auto-loader.md" },
@@ -90,14 +98,6 @@ nav = [
       { "Gjenopprette etter feil i pipelines" = "guider/overvaake-og-drifte/gjenopprette-etter-feil.md" },
       { "Installere og bruke DQX" = "guider/overvaake-og-drifte/bruke-dqx.md" },
       { "Tagging av kostnader" = "guider/overvaake-og-drifte/kostnadstagging.md" },
-    ]},
-    { "Selvbetjening" = [
-      { "Lese planen på en pull request" = "guider/selvbetjening/lese-pull-request-planen.md" },
-      { "Legge til en datakilde" = "guider/selvbetjening/legge-til-datakilde.md" },
-      { "Administrere gruppemedlemmer" = "guider/selvbetjening/administrere-gruppemedlemmer.md" },
-      { "Opprette et skjema og gi tilgang" = "guider/selvbetjening/opprette-skjema-og-gi-tilgang.md" },
-      { "Opprette et volum" = "guider/selvbetjening/opprette-volum.md" },
-      { "Ta i bruk stage og prod" = "guider/selvbetjening/ta-i-bruk-stage-og-prod.md" },
     ]},
   ]},
   { "Referanse" = [
